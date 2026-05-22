@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Radar 📈</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrap">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">📈 Stock <span>Radar</span></h1>
+      <div class="header-right">
+        <span id="last-update"></span>
+        <button id="btn-refresh" class="btn btn-primary">
+          <span id="spinner"></span>
+          🔄 Actualizar todo
+        </button>
+        <button id="theme-toggle" class="btn" title="Cambiar tema">☀️</button>
+      </div>
+    </header>
+
+    <!-- Add ticker -->
+    <form id="form-add" class="add-bar" autocomplete="off">
+      <label for="input-ticker">Ticker</label>
+      <input id="input-ticker" class="input-sym" type="text"
+             placeholder="AAPL" maxlength="12" spellcheck="false" required />
+      <input id="input-label" class="input-label" type="text"
+             placeholder="Nombre (opcional)" maxlength="40" />
+      <button type="submit" class="btn btn-primary">+ Agregar</button>
+    </form>
+
+    <!-- Pinned -->
+    <section id="pinned-section" class="collapsed">
+      <div class="section-header">
+        <h2>📌 Pineadas</h2>
+        <span class="pin-count"></span>
+        <button id="btn-clear-pins" class="btn-clear-pins">✕ Limpiar</button>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="section-body">
+        <p class="pin-empty">Pineá noticias importantes para guardarlas acá.</p>
+        <ul class="news-list"></ul>
+      </div>
+    </section>
+
+    <!-- Cards grid -->
+    <div id="cards-grid"></div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
